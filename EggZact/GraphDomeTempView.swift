@@ -9,7 +9,7 @@
 import SwiftUI
 import Foundation
 import UIKit
-import Charts
+import DGCharts
 import TinyConstraints
 import AVFoundation
 
@@ -160,7 +160,8 @@ class GraphTempView: UIViewController, ChartViewDelegate, UIDocumentPickerDelega
             set1.drawCirclesEnabled = false
             set1.lineWidth = 3
             set1.setColor(.green)
-            set1.fill = Fill(color: .green)
+        //set1.fill = Fill(l) 
+        //    set1.fill = Fill (color: .green)
             set1.fillAlpha = 0.2
             set1.drawFilledEnabled = true
             set1.drawValuesEnabled = true
@@ -172,7 +173,7 @@ class GraphTempView: UIViewController, ChartViewDelegate, UIDocumentPickerDelega
         
             lineChartView.data = data
         
-            lineChartView.chartDescription?.text = "Dome Alarm Temp: \(domeAlrmTmpInt+1)F  " + " \(date)"
+        lineChartView.chartDescription.text = "Dome Alarm Temp: \(domeAlrmTmpInt+1)F  " + " \(date)"
     }
         
     
@@ -205,15 +206,19 @@ class GraphTempView: UIViewController, ChartViewDelegate, UIDocumentPickerDelega
           )
         
             view.layer.render(in: UIGraphicsGetCurrentContext()!)
-                let screenshot = UIGraphicsGetImageFromCurrentImageContext()!
-                  UIGraphicsEndImageContext()
+         //
+        let screenshot = UIGraphicsGetImageFromCurrentImageContext()!
+     //   let screenshot = UIImage(named: "DomeChartTotalImage")
+           UIGraphicsEndImageContext()
 
-            let data = screenshot.pngData()!
+        let data = UIImagePNGRepresentation(screenshot) 
+        
+        
             let filename = getDocumentsDirectory().appendingPathComponent("DomeChartTotalImage.png")
-            try? data.write(to: filename)
+        try? data?.write(to: filename)
             print("write DomeChartTotalImage.png")
      //       UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)
-            UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)
+        UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)
             }
         
         //       UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)

@@ -8,7 +8,7 @@
 
 import Foundation
 import UIKit
-import Charts
+import DGCharts
 import TinyConstraints
 import AVFoundation
 
@@ -182,7 +182,7 @@ class probeGraphView: UIViewController, ChartViewDelegate {
         
             lineChartView.data = data
         
-            lineChartView.chartDescription?.text = "Probe Alarm Temp: \(probeAlrmTmpInt+1)F  " + " \(date)"
+        lineChartView.chartDescription.text = "Probe Alarm Temp: \(probeAlrmTmpInt+1)F  " + " \(date)"
         
     }
     
@@ -199,24 +199,23 @@ class probeGraphView: UIViewController, ChartViewDelegate {
      //     UIApplication.shared.open(URL(string:"photos-redirect://")!)
       }
     
-    
+  
     func takeScreenshot(of view: UIView) {
-          UIGraphicsBeginImageContextWithOptions(
-              CGSize(width: view.bounds.width, height: view.bounds.height),
-              false,
-              2
-          )
+       // 1. Creat a graphics renderer with the view's size and scale
+        let renderer = UIGraphicsImageRenderer(bounds: view.bounds)
+        //2. Render the view into a UI Image
+        let screenshotImage = renderer.image { context in
+            view.drawHierarchy(in: view.bounds, afterScreenUpdates: true)
+        }
+        //3. Convert the UIImage to PNG Data method
+        let data = UIImagePNGRepresentation(screenshotImage)
         
-            view.layer.render(in: UIGraphicsGetCurrentContext()!)
-                let screenshot = UIGraphicsGetImageFromCurrentImageContext()!
-                  UIGraphicsEndImageContext()
-
-            let data = screenshot.pngData()!
+        //4. Get the URL for the documents directory
             let filename = getDocumentsDirectory().appendingPathComponent("ProbeChartTotalImage.png")
-            try? data.write(to: filename)
+            try? data!.write(to: filename)
             print("write ProbeChartTotalImage.png")
      //       UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)
-            UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)
+            UIImageWriteToSavedPhotosAlbum(screenshotImage, self, #selector(imageWasSaved), nil)
             }
         
         //       UIImageWriteToSavedPhotosAlbum(screenshot, self, #selector(imageWasSaved), nil)

@@ -9,7 +9,7 @@
 import Foundation
 import SwiftUI
 import UIKit
-import Charts
+import DGCharts
 import TinyConstraints
 import AVFoundation
 

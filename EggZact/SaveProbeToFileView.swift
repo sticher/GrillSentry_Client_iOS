@@ -10,7 +10,7 @@ import Foundation
 import SwiftUI
 import UIKit
 import TinyConstraints
-import Charts
+import DGCharts
 import AVFoundation
 import MobileCoreServices
 
